@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xcaret más allá de la postal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: blog universitario, informativo y equilibrado, con poco texto corrido
+   IDEA una entrada de bitácora de viaje caribeña: postal ilustrada, boletos, estaciones y fichas con íconos
+   PICTURE paisaje tropical animado en la cabecera; ilustraciones e íconos propios en cada sección
+   COLOUR blanco, turquesa profundo, verde selva, acento hibisco, arena para alternar
+   TYPE Chivo 900 para títulos y cifras + Source Sans 3 para texto
+   LAYOUT bandas a todo lo ancho que alternan color; cada sección con forma distinta (cifras, mosaico, ruta, tarjetas, boletos, pestañas) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#062628);
+--ink:light-dark(#0e2a26,#e8f6f2);
+--muted:light-dark(#46605b,#a9c8c2);
+--band:light-dark(#00686b,#0a4446);
+--deep:light-dark(#073b3d,#041c1e);
+--sea:light-dark(#00898c,#3cc9c3);
+--jungle:light-dark(#0d6b45,#55c98f);
+--hib:light-dark(#d23a2e,#ff7b6c);
+--sun-c:light-dark(#b97800,#ffc94a);
+--tint:light-dark(#e9f7f5,#0b3638);
+--sand:light-dark(#fff4de,#173a35);
+--line:light-dark(#cfe4e0,#1f5254);
+--sky1:light-dark(#7fd7df,#0d3550);
+--sky2:light-dark(#ffe7b5,#2c4a66);
+--sun:light-dark(#ffc23d,#f4efd2);
+--hill1:light-dark(#6fbf8c,#1b4d4a);
+--hill2:light-dark(#1d8452,#0f3b33);
+--hill3:light-dark(#0b5a37,#082a24);
+--water1:light-dark(#19c3bd,#11686d);
+--water2:light-dark(#007f86,#06393f);
+--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 36' preserveAspectRatio='none'%3E%3Cpath d='M0 18Q60 0 120 18T240 18V36H0Z'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Chivo,"Arial Black",sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(40px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sub{color:var(--muted);font-size:18px;max-width:62ch;margin-bottom:28px}
+.small{font-size:15px;line-height:1.5}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bub{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;flex:none;color:var(--c,var(--sea));background:color-mix(in srgb,var(--c,var(--sea)) 15%,var(--bg))}
+.bub .ic{width:28px;height:28px}
+.top{background:var(--band);color:#fff;padding-block:14px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.blog{font-family:Chivo,sans-serif;font-weight:900;font-size:18px}
+.blog span{color:#ffd166}
+.top small{font-size:14px;opacity:.9}
+.hero{background:var(--band);color:#fff;padding-top:clamp(20px,3vw,40px);padding-bottom:28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(36px,5.6vw,60px)}
+.hero p{font-size:18px;margin:0;max-width:56ch;opacity:.95}
+.meta{font-size:15px;opacity:.9;margin-top:14px}
+.scene{display:block;width:100%;height:clamp(200px,30vw,360px)}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1180px;margin:0 auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--tint);outline:2px solid var(--sea);outline-offset:-2px}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gl{border-radius:18px;padding:22px;background:var(--tint);display:flex;flex-direction:column;gap:6px}
+.gl b{font-family:Chivo,sans-serif;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--c);white-space:nowrap;margin-top:8px}
+.gl span{font-size:15px;color:var(--muted);line-height:1.4}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px solid var(--ink);margin-top:10px}
+.yr{border-left:1px solid var(--line);padding:10px 10px 0}
+.yr b{font-family:Chivo,sans-serif;font-size:22px;display:block;margin-bottom:8px}
+.ev{font-size:14px;line-height:1.35;padding:8px 10px;border-radius:8px;margin-bottom:8px;background:var(--tint);border-left:4px solid var(--sea)}
+.ev.inc{border-left-color:var(--hib);background:color-mix(in srgb,var(--hib) 10%,var(--bg))}
+.ev em{font-style:normal;font-weight:700;display:block}
+.note{font-size:14px;color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.alt{background:var(--sand)}
+.mosaic{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px}
+.art{grid-row:1/3;border-radius:20px;overflow:hidden;background:var(--sky1);min-height:300px;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.tile{background:var(--bg);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.tile p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.tile h3{margin:0}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 28px -16px color-mix(in srgb,var(--ink) 50%,transparent)}
+.maya{background:var(--deep);color:#eaf7f4}
+.maya .sub{color:#b9dcd6}
+.pattern{height:22px;background:repeating-linear-gradient(45deg,#ffd166 0 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,#ff7b6c 0 10px,transparent 10px 20px);opacity:.85;border-radius:4px;margin-bottom:28px}
+.big{font-family:Chivo,sans-serif;font-weight:900;font-size:clamp(26px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:24ch;margin:0 0 14px;text-wrap:balance}
+.big em{font-style:normal;color:#ffd166}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 38px}
+.maya .tile{background:color-mix(in srgb,#fff 7%,transparent);border-color:color-mix(in srgb,#fff 14%,transparent)}
+.maya .tile p{color:#cfe7e2}
+.maya .bub{--c:#ffd166;background:color-mix(in srgb,#ffd166 16%,transparent)}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative;margin-top:16px}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:27px;border-top:3px dashed #ffd166;opacity:.7}
+.stop{position:relative;text-align:center;padding:0 6px}
+.stop .dot{width:56px;height:56px;border-radius:50%;background:#ffd166;color:#073b3d;display:grid;place-items:center;margin:0 auto 12px;font-family:Chivo,sans-serif;font-weight:900;font-size:15px;box-shadow:0 0 0 6px var(--deep)}
+.stop h3{font-size:18px}
+.stop p{font-size:15px;color:#cfe7e2;margin:0}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{background:var(--bg);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;border:1px solid var(--line)}
+.when{grid-row:1/3;text-align:center;background:color-mix(in srgb,var(--hib) 12%,var(--bg));color:var(--hib);border-radius:14px;padding:10px 12px;min-width:84px;align-self:start}
+.when b{display:block;font-family:Chivo,sans-serif;font-size:26px;line-height:1}
+.when span{font-size:14px;font-weight:700}
+.case h3{margin:2px 0 4px}
+.case p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.pricewrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.prices{display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.pr .lab{font-weight:600;font-size:15.5px}
+.track{grid-column:1/-1;position:relative;height:16px;background:var(--tint);border-radius:999px}
+.seg{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--sea);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .25s}
+.seg.dot{background:var(--hib)}
+.val{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bigticket{display:block;width:100%;max-width:360px;margin:0 auto}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.tk{position:relative;background:var(--c);color:#fff;border-radius:14px;padding:18px 20px 18px 26px;display:flex;gap:14px;align-items:flex-start;-webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) ;mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000)}
+.tk::after{content:"";position:absolute;left:12px;top:12px;bottom:12px;border-left:2px dashed color-mix(in srgb,#fff 55%,transparent)}
+.tk b{display:block;font-family:Chivo,sans-serif;font-size:24px;line-height:1.1;margin-bottom:4px}
+.tk p{margin:0;font-size:15px;line-height:1.45}
+.green{background:var(--jungle);color:#fff}
+.green .sub{color:#e3f5ea}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:6px 0 34px}
+.stats b{display:block;font-family:Chivo,sans-serif;font-size:clamp(40px,6vw,64px);line-height:1;color:#ffd166;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:6px}
+.stats span{font-size:15.5px;line-height:1.45;display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tabs button[aria-selected=true]{background:#fff;color:var(--jungle)}
+.tabs button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.panel{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px}
+.maya h2{font-size:22px;color:#ffd166;margin-bottom:12px}
+.panel[hidden]{display:none}
+.green .tile{background:color-mix(in srgb,#fff 10%,transparent);border-color:color-mix(in srgb,#fff 18%,transparent)}
+.green .tile p{color:#e8f7ee}
+.green .bub{--c:#ffd166;background:color-mix(in srgb,#000 18%,transparent)}
+.certs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:38px;align-items:start}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.badges li{display:inline-flex;gap:8px;align-items:center;border:2px solid #fff;border-radius:999px;padding:6px 14px 6px 8px;font-weight:700;font-size:15px}
+.badges .ic{width:22px;height:22px;color:#ffd166}
+.quote{font-family:Chivo,sans-serif;font-weight:700;font-size:clamp(24px,3.2vw,36px);line-height:1.15;letter-spacing:-.01em;max-width:30ch;margin:40px 0 0;text-wrap:balance}
+.quote::before{content:"“";color:#ffd166}
+.quote::after{content:"”";color:#ffd166}
+.consider{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.chip{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.src{font-size:15px;color:var(--muted);columns:2 22em;column-gap:40px;padding-left:20px}
+.src li{margin-bottom:6px;break-inside:avoid}
+footer{background:var(--band);color:#fff;font-size:15px}
+footer p{margin:0 0 6px;max-width:80ch}
+.wave{animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translateX(-120px)}}
+.hero h1,.hero .meta,.hero .wrap>p{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .meta{animation-delay:.15s}
+.hero .wrap>p{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.sway{transform-origin:0 0;animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2deg)}}
+.glow{transform-box:fill-box;transform-origin:center;animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.25);opacity:.04}}
+.bird{animation:fly 30s linear infinite}
+.bird.b2{animation-duration:38s;animation-delay:-15s}
+@keyframes fly{from{transform:translate(-80px,0)}50%{transform:translate(620px,-30px)}to{transform:translate(1300px,12px)}}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .55s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.35)}}
+.bob{animation:bob 3.2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+section,footer{position:relative}
+section.band::before,footer::before{content:"";position:absolute;left:0;right:0;top:-34px;height:36px;background:inherit;-webkit-mask:var(--wv) repeat-x 0 100%/240px 36px;mask:var(--wv) repeat-x 0 100%/240px 36px;animation:wv 10s linear infinite;pointer-events:none}
+@keyframes wv{to{-webkit-mask-position:240px 100%;mask-position:240px 100%}}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .25s;transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .card.rv.in:hover{transform:translateY(-5px);transition-delay:0s}
+html.js .prices:not(.in) .seg{width:0!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:960px){.panel{--n:2!important;grid-template-columns:repeat(2,minmax(0,1fr))}.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.consider{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.art{grid-row:auto;grid-column:1/-1;min-height:240px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pricewrap{grid-template-columns:minmax(0,1fr)}.bigticket{max-width:300px}}
+@media(max-width:720px){
+.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--ink)}
+.yr{border-left:0;padding:0 0 4px 14px}
+.yr.empty{display:none}
+.cases,.duo,.certs,.tickets,.stats{grid-template-columns:minmax(0,1fr)}
+.route{grid-template-columns:minmax(0,1fr);gap:22px}
+.route::before{left:27px;right:auto;top:10px;bottom:10px;border-top:0;border-left:3px dashed #ffd166}
+.stop{text-align:left;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;padding:0}
+.stop .dot{grid-row:1/3;margin:0}}
+@media(max-width:520px){.glance,.consider,.mosaic,.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-drink" viewBox="0 0 24 24"><path d="M5 9h14"/><path d="M6.5 9l1.5 11h8l1.5-11"/><path d="M11 9l3-6h3"/></symbol>
+<symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.5" ry="3.5"/><circle cx="6" cy="10.5" r="1.7"/><circle cx="9.5" cy="6.5" r="1.7"/><circle cx="14.5" cy="6.5" r="1.7"/><circle cx="18" cy="10.5" r="1.7"/></symbol>
+<symbol id="i-river" viewBox="0 0 24 24"><path d="M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h4l8 4V6l-8 4z"/><path d="M18.5 9a4 4 0 0 1 0 6"/><path d="M7 14l1 5h3l-1-4"/></symbol>
+<symbol id="i-weave" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z"/><path d="M12 7l5 5-5 5-5-5z"/><path d="M12 11v2"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M6 21h12"/><path d="M4 7h16"/><path d="M6 7l-3 7h6z"/><path d="M18 7l-3 7h6z"/></symbol>
+<symbol id="i-gavel" viewBox="0 0 24 24"><path d="M13 4l7 7"/><path d="M10 7l7 7"/><path d="M11.5 5.5l-4 4 7 7 4-4"/><path d="M9.5 13.5L3 20"/><path d="M14 21h7"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16"/><path d="M8 4v7M16 4v7"/><circle cx="8" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2.2-7 2.2-8 0z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 8 2.5C20 15.4 12 20 12 20z"/><path d="M6.5 12H10l1-2 2 4 1-2h3.5"/></symbol>
+<symbol id="i-swim" viewBox="0 0 24 24"><circle cx="16" cy="6" r="2"/><path d="M4 12l5-3 3 2 3-2"/><path d="M2 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h7"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/><path d="M22 9v5"/></symbol>
+<symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5"/><path d="M14.5 20c0-3 1.2-5 3.5-5s3.5 2 3.5 5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><rect x="4" y="12" width="16" height="9" rx="1"/><path d="M4 15.5c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.2 4 .5"/><path d="M12 12V8"/><path d="M12 4.5c1 1 1 2 0 2.5-1-.5-1-1.5 0-2.5z"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.5 11L6 3h4l2 5 2-5h4l-2.5 8"/><path d="M12 13v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><circle cx="12" cy="13" r="3"/><path d="M3 4v6M3 7h1M21 4v16M19 4c0 3 0 5 2 6"/></symbol>
+</svg>
+
+<div class="top band"><div class="wrap">
+<div class="blog">Bitácora <span>Caribe</span></div>
+<small>Blog universitario · Turismo, trabajo y cultura en Quintana Roo</small>
+</div></div>
+
+<header class="hero band"><div class="wrap">
+<div>
+<h1>Xcaret más allá de la postal</h1>
+<p class="meta">Caso de estudio: Grupo Xcaret · Trabajo académico · Diciembre de 2026</p>
+</div>
+<p>Las principales críticas hacia Xcaret (tanto el parque como los hoteles y desarrollos del grupo) se centran en sus altos costos, el manejo de fauna, el impacto ambiental y ciertas incomodidades en la experiencia de visita.</p>
+</div></header>
+
+<svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustración de un paisaje tropical con selva, mar turquesa y palmeras">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--water1)"/><stop offset="1" style="stop-color:var(--water2)"/></linearGradient>
+<g id="leaf"><path d="M0 0C38-26 92-24 132 14C92-2 44-2 0 0Z"/></g>
+<g id="palm">
+<path d="M0 0C6-70 4-150 34-230" fill="none" stroke="#6b4a2b" stroke-width="13" stroke-linecap="round"/>
+<path d="M0 0C6-70 4-150 34-230" fill="none" stroke="#a5784a" stroke-width="4" stroke-dasharray="3 12" transform="translate(-3 0)"/>
+<g transform="translate(34 -230)" fill="var(--hill2)">
+<use href="#leaf" transform="rotate(-10)"/><use href="#leaf" transform="rotate(30)"/><use href="#leaf" transform="scale(-1 1) rotate(-12)"/>
+<use href="#leaf" transform="scale(-1 1) rotate(28)"/><use href="#leaf" transform="rotate(-60) scale(.8)"/><use href="#leaf" transform="scale(-1 1) rotate(-62) scale(.8)"/>
+</g>
+<circle cx="36" cy="-226" r="7" fill="#7a5530"/><circle cx="28" cy="-222" r="6" fill="#6b4a2b"/>
+</g>
+</defs>
+<rect width="1200" height="360" fill="url(#sky)"/>
+<circle cx="860" cy="120" r="64" fill="var(--sun)"/>
+<circle class="glow" cx="860" cy="120" r="92" fill="var(--sun)" opacity=".18"/>
+<g fill="none" stroke="var(--ink)" stroke-opacity=".6" stroke-width="3" stroke-linecap="round">
+<g class="bird"><g transform="translate(0 70)"><path class="flap" d="M0 0q9-9 18 0q9-9 18 0"/></g><g transform="translate(40 88) scale(.7)"><path class="flap" d="M0 0q9-9 18 0q9-9 18 0"/></g></g>
+<g class="bird b2"><g transform="translate(0 40) scale(.8)"><path class="flap" d="M0 0q9-9 18 0q9-9 18 0"/></g></g>
+</g>
+<path d="M0 200C120 150 230 170 330 150S540 120 640 160 860 140 960 170 1120 150 1200 165V260H0Z" fill="var(--hill1)"/>
+<path d="M0 235C90 200 170 215 260 195S420 185 520 215 700 190 800 212 1000 196 1200 220V270H0Z" fill="var(--hill2)"/>
+<rect y="255" width="1200" height="105" fill="url(#sea)"/>
+<g class="wave" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round" id="waves"></g>
+<path d="M640 360C700 320 820 300 960 298S1150 305 1200 300V360Z" fill="var(--sand)"/>
+<g transform="translate(1010 330)"><g class="sway"><use href="#palm"/></g></g>
+<g transform="translate(1110 335) scale(-.82 .82)"><g class="sway b"><use href="#palm"/></g></g>
+<g transform="translate(930 340) scale(.62)"><g class="sway b"><use href="#palm"/></g></g>
+<g fill="var(--hill3)">
+<use href="#leaf" transform="translate(-20 370) rotate(-40) scale(1.6)"/>
+<use href="#leaf" transform="translate(-10 380) rotate(-70) scale(1.3)"/>
+<use href="#leaf" transform="translate(30 372) rotate(-20) scale(1.1)"/>
+</g>
+</svg>
+
+<nav class="toc" aria-label="Secciones"><div class="scroll">
+<a href="#vistazo">De un vistazo</a><a href="#criticas">Críticas</a><a href="#cultura-maya">Cultura maya</a><a href="#casos">Casos</a><a href="#precios">Precios</a><a href="#colaboradores">Colaboradores</a><a href="#considerar">Antes de trabajar ahí</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<section class="band" id="vistazo"><div class="wrap">
+<h2>De un vistazo</h2>
+<p class="sub">Aquí revisamos las críticas, el caso legal por el uso de la cultura maya, los incidentes reportados, los precios y cómo es trabajar ahí.</p>
+<div class="glance">
+<div class="gl card" style="--c:var(--sea)"><span class="bub"><svg class="ic"><use href="#i-ticket"/></svg></span><b>$3,455</b><span>precio regular más alto de Xcaret Plus por adulto</span></div>
+<div class="gl card" style="--c:var(--hib)"><span class="bub"><svg class="ic"><use href="#i-alert"/></svg></span><b>4 casos</b><span>de incidentes graves reportados entre 2021 y 2026</span></div>
+<div class="gl card" style="--c:var(--sun-c)"><span class="bub"><svg class="ic"><use href="#i-scale"/></svg></span><b>2022–2026</b><span>de litigio por el uso comercial de la cultura maya</span></div>
+<div class="gl card" style="--c:var(--jungle)"><span class="bub"><svg class="ic"><use href="#i-heart"/></svg></span><b>+3,000</b><span>colaboradores atendidos al año en revisiones médicas</span></div>
+</div>
+<h3 style="margin-top:44px;font-size:22px">Seis años en una línea</h3>
+<div class="tl" id="tl"></div>
+<div class="key"><span><i style="background:var(--hib)"></i>Incidente reportado</span><span><i style="background:var(--sea)"></i>Caso legal por la cultura maya</span></div>
+</div></section>
+
+<section class="band alt" id="criticas"><div class="wrap">
+<h2>Lo que más se le critica</h2>
+<p class="sub">Precios altos con cargos extra, y un enfoque de parque temático en el manejo de fauna y naturaleza.</p>
+<div class="mosaic">
+<figure class="art" style="margin:0">
+<svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="300" height="360" fill="var(--sky1)"/>
+<circle cx="230" cy="70" r="34" fill="var(--sun)"/>
+<path d="M0 170C60 140 120 160 170 140S260 130 300 150V360H0Z" fill="var(--hill1)"/>
+<ellipse cx="150" cy="275" rx="130" ry="46" fill="#cfd8d6"/>
+<ellipse cx="150" cy="268" rx="118" ry="38" fill="var(--water1)"/>
+<ellipse cx="150" cy="268" rx="118" ry="38" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8" opacity=".6"/>
+<g class="bob"><path d="M95 250c20-40 75-55 115-30 8 5 14 12 16 18-10-4-20-3-28 0 4 8 2 16-4 20-4-8-12-12-20-12-30 2-55 8-79 4z" fill="#5a7f9a"/><path d="M105 248c25-6 55-8 85-6" stroke="#cfe3ef" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="196" cy="226" r="3" fill="#10222c"/></g>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M70 280q10-6 20 0t20 0"/><path d="M180 290q10-6 20 0t20 0"/></g>
+<g stroke="#8a6a46" stroke-width="5"><path d="M20 230v60M280 230v60"/></g>
+<path d="M20 240h260M20 258h260" stroke="#8a6a46" stroke-width="3"/>
+</svg>
+<figcaption>Recintos reducidos frente al hábitat natural</figcaption>
+</figure>
+<div class="tile card"><span class="bub" style="--c:var(--hib)"><svg class="ic"><use href="#i-ticket"/></svg></span><h3>Entradas y extras costosos</h3><p>El boleto base tiene un precio elevado y varias actividades adicionales (como nado con delfines, rayas o ciertas experiencias) se cobran aparte.</p></div>
+<div class="tile card"><span class="bub" style="--c:var(--sun-c)"><svg class="ic"><use href="#i-drink"/></svg></span><h3>Consumos dentro del parque</h3><p>Los alimentos, bebidas y recuerdos fuera de paquetes incluidos suelen ser caros.</p></div>
+<div class="tile card"><span class="bub" style="--c:var(--jungle)"><svg class="ic"><use href="#i-paw"/></svg></span><h3>Espacios de animales</h3><p>Muchos visitantes critican que algunas especies están en recintos reducidos o fuera de su hábitat natural, con una sensación similar a la de un zoológico tradicional.</p></div>
+<div class="tile card"><span class="bub" style="--c:var(--sea)"><svg class="ic"><use href="#i-river"/></svg></span><h3>Ríos y naturaleza “curada”</h3><p>Aunque los ríos subterráneos son populares, a quienes ya conocen cenotes abiertos o entornos vírgenes pueden parecerles menos auténticos o más controlados.</p></div>
+</div>
+</div></section>
+
+<section class="band maya" id="cultura-maya"><div class="wrap">
+<div class="pattern" aria-hidden="true"></div>
+<h2>¿Qué le prohibieron a Xcaret?</h2>
+<p class="big">Usar elementos, símbolos y referencias de la cultura maya <em>con fines comerciales y publicitarios.</em></p>
+<p class="sub">Tras resoluciones del Instituto Nacional del Derecho de Autor (INDAUTOR) y de la Suprema Corte de Justicia de la Nación (SCJN), por denuncias de uso indebido y apropiación cultural.</p>
+<div class="duo">
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-mega"/></svg></span><h3>Publicidad y plataformas digitales</h3><p>Retirar imágenes, símbolos y referencias mayas de campañas promocionales, hoteles, parques y sitios web.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-weave"/></svg></span><h3>Elementos culturales</h3><p>Evitar el aprovechamiento comercial sin autorización de símbolos sagrados, rituales, vestimenta, tradiciones, lengua y representaciones del patrimonio cultural maya.</p></div>
+</div>
+<h3 style="font-size:22px">La ruta del caso</h3>
+<div class="route">
+<div class="stop rv"><div class="dot">2022</div><h3>Denuncia ante el INDAUTOR</h3><p>Por señalamientos de explotación mercantil de elementos mayas.</p></div>
+<div class="stop rv" style="--d:.15s"><div class="dot">2026</div><h3>La SCJN revoca suspensiones</h3><p>Prioriza el carácter colectivo del patrimonio cultural indígena sobre el interés comercial.</p></div>
+<div class="stop rv" style="--d:.3s"><div class="dot">Nov</div><h3>La empresa se desiste</h3><p>Retira su amparo y mantiene en reserva posibles ajustes en nombres comerciales y programación cultural.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="casos"><div class="wrap">
+<h2>Casos reportados</h2>
+<p class="sub">Incidentes en parques y hoteles del grupo, según notas de prensa.</p>
+<div class="cases">
+<article class="case card"><div class="when"><b>2026</b><span>Mayo</span></div><h3>Desvanecimiento en la alberca</h3><p>Un hombre mexicano de 56 años falleció tras desvanecerse en la alberca de un hotel del complejo. Recibió atención médica y fue trasladado a un hospital, donde se confirmó su muerte.</p></article>
+<article class="case card"><div class="when"><b>2024</b><span>Abril</span></div><h3>Presunto ahogamiento</h3><p>Un turista estadounidense de 81 años murió presuntamente por ahogamiento en áreas acuáticas del Parque Xcaret, tras ser trasladado a un hospital en Playa del Carmen.</p></article>
+<article class="case card"><div class="when"><b>2022</b><span>Enero</span></div><h3>Ataque armado en el hotel</h3><p>Dos turistas canadienses murieron y una mujer resultó herida dentro del Hotel Xcaret. Las autoridades señalaron que las víctimas tenían antecedentes vinculados al tráfico de drogas (Milenio, BBC).</p></article>
+<article class="case card"><div class="when"><b>2021</b><span>Marzo</span></div><h3>Accidente en el Parque Xenses</h3><p>Un niño de 13 años murió tras quedar atrapado en la succión de un río artificial. La empresa lo atribuyó a reparaciones no autorizadas que dejaron un ducto sin rejilla.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="precios"><div class="wrap">
+<h2>Cuánto cuesta entrar</h2>
+<p class="sub">Rangos de referencia por adulto en pesos mexicanos, sujetos a vigencia, temporada, canal de compra y disponibilidad.</p>
+<div class="pricewrap">
+<div>
+<div class="prices" id="prices"></div>
+<div class="axis" style="margin-top:6px"><span>$0</span><span>$1,200</span><span>$2,400</span><span>$3,600</span></div>
+</div>
+<svg class="bigticket bob" viewBox="0 0 320 190" role="img" aria-label="Boleto ilustrado de Xcaret Plus con precio de 3,300 a 3,455 pesos">
+<path d="M14 10h292a6 6 0 0 1 6 6v54a24 24 0 0 0 0 50v54a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6v-54a24 24 0 0 0 0-50V16a6 6 0 0 1 6-6z" fill="var(--sea)"/>
+<path d="M226 22v146" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>
+<text x="30" y="58" fill="#fff" font-family="Chivo,sans-serif" font-weight="700" font-size="20">Xcaret Plus</text>
+<text x="30" y="84" fill="#fff" opacity=".85" font-family="Source Sans 3,sans-serif" font-size="15">Adulto · precio regular</text>
+<text x="30" y="140" fill="#ffd166" font-family="Chivo,sans-serif" font-weight="900" font-size="36">$3,455</text>
+<text x="30" y="164" fill="#fff" opacity=".85" font-family="Source Sans 3,sans-serif" font-size="14">desde $3,300 MXN</text>
+<g transform="translate(250 64)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle class="spin" cx="20" cy="30" r="18"/><path d="M20 4v6M20 50v6M-6 30h6M40 30h6M2 12l4 4M38 48l-4-4M38 12l-4 4M2 48l4-4"/></g>
+</svg>
+</div>
+<div class="tickets">
+<div class="tk card" style="--c:var(--jungle)"><svg class="ic"><use href="#i-family"/></svg><div><b>Gratis</b><p>Niños de 0 a 4 años.</p></div></div>
+<div class="tk card" style="--c:var(--sea)"><svg class="ic"><use href="#i-tag"/></svg><div><b>25% menos</b><p>Niños de 5 a 11 años: con la Plus a precio regular, unos <span id="kid" style="white-space:nowrap"></span>.</p></div></div>
+<div class="tk card" style="--c:var(--hib)"><svg class="ic"><use href="#i-bus"/></svg><div><b>Extras</b><p>Transporte desde el hotel, actividades opcionales y fotos se cobran aparte. Hay Paquetes Xcaret que combinan parques o tours.</p></div></div>
+</div>
+</div></section>
+
+<section class="band green" id="colaboradores"><div class="wrap">
+<h2>Calidad de vida de los colaboradores</h2>
+<p class="sub">Un <b>ambiente de trabajo favorable, estimulante, seguro, creativo, incluyente y libre de discriminación</b>, donde colaboradores y colaboradoras se sientan parte de una familia, con <b>bases justas que propicien el desarrollo humano y profesional</b>. Grupo Xcaret ofrece prestaciones superiores a la ley a sus colaboradores en la Riviera Maya.</p>
+<div class="stats">
+<div><b data-n="3000" data-pre="+">+3,000</b><span>colaboradores atendidos al año en revisiones médicas</span></div>
+<div><b data-n="20">20</b><span>pases al año para el colaborador y su familia, en cualquier parque o tour del grupo</span></div>
+<div><b data-n="5">5</b><span>parques con transporte sin costo: Xcaret, Xel-Há, Xplor, Xenotes y Xoximilco</span></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Beneficios">
+<button role="tab" id="t1" aria-selected="true" aria-controls="p1"><svg class="ic"><use href="#i-plate"/></svg>Día a día</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2"><svg class="ic"><use href="#i-heart"/></svg>Salud y bienestar</button>
+<button role="tab" id="t3" aria-selected="false" aria-controls="p3"><svg class="ic"><use href="#i-cap"/></svg>Crecimiento y familia</button>
+</div>
+<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-bus"/></svg></span><h3>Comedor y transporte</h3><p>Comedor gratuito con opciones variadas y saludables, y transporte de personal.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-coins"/></svg></span><h3>Bonos y ahorro</h3><p>Tarjeta de despensa, fondo de ahorro, bonos de asistencia o puntualidad y reparto de utilidades.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-shirt"/></svg></span><h3>Uniformes y detalles</h3><p>Entrega de uniformes, y día libre con regalo sorpresa en el cumpleaños.</p></div>
+</div>
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-heart"/></svg></span><h3>Salud preventiva</h3><p>Campañas y revisiones médicas anuales, y opciones de seguros.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-swim"/></svg></span><h3>Deporte y recreación</h3><p>Actividades deportivas gratuitas, como clases de natación, y espacios para iniciativas artísticas o culturales internas.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-book"/></svg></span><h3>Bienestar y estudios</h3><p>Actividades culturales o deportivas, educación financiera y planes de continuidad de estudios.</p></div>
+</div>
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" style="--n:4" hidden>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-cap"/></svg></span><h3>Educación y capacitación</h3><p>Programas como <i>Cero Rezago Educativo</i>, cursos de idiomas, educación financiera, incentivos por concluir estudios y capacitación continua.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-family"/></svg></span><h3>Para la familia</h3><p>Pases de cortesía a parques y tours, descuentos en establecimientos y apoyos o becas para los hijos.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-tag"/></svg></span><h3>Cortesías y descuentos</h3><p>Pases para ti, familiares o amigos, y descuentos en tiendas, fotos o servicios.</p></div>
+<div class="tile card"><span class="bub"><svg class="ic"><use href="#i-cake"/></svg></span><h3>Cumpleaños</h3><p>Día libre y detalle o regalo de cumpleaños.</p></div>
+</div>
+<div class="certs">
+<div>
+<h3 style="font-size:22px">Un gran lugar para trabajar</h3>
+<ul class="badges">
+<li><svg class="ic"><use href="#i-medal"/></svg>Great Place to Work</li>
+<li><svg class="ic"><use href="#i-medal"/></svg>Top Companies</li>
+<li><svg class="ic"><use href="#i-medal"/></svg>Modelo de Equidad de Género</li>
+<li><svg class="ic"><use href="#i-medal"/></svg>Súper Empresas Expansión 2013</li>
+</ul>
+</div>
+<div class="small">
+<p>Además aplica un estudio de clima laboral interno llamado <b>SIM</b>, para desarrollar más acciones de mejora en la calidad de vida de sus colaboradores.</p>
+<p>Ofrece descuentos en todas las tiendas del grupo y en establecimientos externos.</p>
+</div>
+</div>
+<p class="quote">Los colaboradores son la columna vertebral de la organización</p>
+</div></section>
+
+<section class="band" id="considerar"><div class="wrap">
+<h2>Lo que debes considerar antes de trabajar ahí</h2>
+<p class="sub">Lo que suelen contar reseñas de colaboradores.</p>
+<div class="consider">
+<div class="tile card"><span class="chip" style="--c:var(--hib)">Reto</span><span class="bub" style="--c:var(--hib)"><svg class="ic"><use href="#i-clock"/></svg></span><h3>Ritmo y exigencia</h3><p>Jornadas demandantes, trabajo en fines de semana, traslados tempranos y exposición al clima según el puesto.</p></div>
+<div class="tile card"><span class="chip" style="--c:var(--sun-c)">Depende</span><span class="bub" style="--c:var(--sun-c)"><svg class="ic"><use href="#i-pin"/></svg></span><h3>Diferencias según el área</h3><p>Parques, hoteles, ventas o <i>contact center</i> varían en estrés y en esquemas de sueldo, comisiones o propinas.</p></div>
+<div class="tile card"><span class="chip" style="--c:var(--jungle)">A favor</span><span class="bub" style="--c:var(--jungle)"><svg class="ic"><use href="#i-chat"/></svg></span><h3>Ambiente y aprendizaje</h3><p>Buen ambiente laboral, inclusión, trato cercano y oportunidad de practicar idiomas con visitantes.</p></div>
+<div class="tile card"><span class="chip" style="--c:var(--jungle)">A favor</span><span class="bub" style="--c:var(--jungle)"><svg class="ic"><use href="#i-trend"/></svg></span><h3>Crecimiento y estabilidad</h3><p>Se percibe como una empresa sólida con desarrollo interno, sobre todo en áreas operativas, hotelería y atención al visitante.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="fuentes"><div class="wrap">
+<h2>Fuentes consultadas</h2>
+<ul class="src">
+<li>Milenio y BBC: cobertura del ataque armado en el Hotel Xcaret (enero de 2022).</li>
+<li>Resoluciones del INDAUTOR y de la SCJN sobre el uso de elementos de la cultura maya.</li>
+<li>Notas de prensa sobre incidentes en parques y hoteles del grupo (2021, 2024 y 2026).</li>
+<li>Material institucional de Grupo Experiencias Xcaret sobre certificaciones y beneficios.</li>
+<li>Reseñas públicas de colaboradores y visitantes.</li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>Bitácora Caribe</b> · Entrada elaborada como trabajo universitario.</p>
+<p>Sitio independiente con fines académicos. No está afiliado, patrocinado ni avalado por Grupo Xcaret. Los precios son de referencia y pueden cambiar. Ilustraciones originales de este blog.</p>
+</div></footer>
+
+<script>
+{
+const tl=[
+{y:2021,t:"inc",h:"Marzo",d:"Muere un niño de 13 años en el Parque Xenses"},
+{y:2022,t:"inc",h:"Enero",d:"Ataque armado en el Hotel Xcaret"},
+{y:2022,t:"leg",h:"Denuncia",d:"Inicia la disputa ante el INDAUTOR"},
+{y:2024,t:"inc",h:"Abril",d:"Muere un turista de 81 años en el parque"},
+{y:2026,t:"leg",h:"SCJN",d:"Revoca las suspensiones a la empresa"},
+{y:2026,t:"inc",h:"Mayo",d:"Muere un hombre de 56 años en un hotel"},
+{y:2026,t:"leg",h:"Noviembre",d:"La empresa se desiste de su amparo"}];
+const years=[2021,2022,2023,2024,2025,2026];
+document.getElementById("tl").innerHTML=years.map(y=>{
+const ev=tl.filter(e=>e.y===y);
+return '<div class="yr'+(ev.length?'':' empty')+'"><b>'+y+'</b>'+(ev.length?ev.map(e=>'<div class="ev '+(e.t==="inc"?"inc":"")+'"><em>'+e.h+'</em>'+e.d+'</div>').join(''):'<div class="note">Sin hechos registrados</div>')+'</div>'}).join('');
+const max=3600,fmt=n=>"$"+n.toLocaleString("es-MX");
+const pr=[
+{l:"Xcaret Plus, precio regular",a:3300,b:3455,v:"$3,300 – $3,455"},
+{l:"Plus, promoción para mexicanos",a:2798,b:2798,v:"cerca de $2,798"},
+{l:"Plus, residentes de Quintana Roo",a:1649,b:1649,v:"desde $1,649"},
+{l:"Entrada básica",a:2300,b:3100,v:"$2,300 – $3,100"}];
+document.getElementById("prices").innerHTML=pr.map(p=>{
+const L=p.a/max*100,W=Math.max((p.b-p.a)/max*100,1.6);
+return '<div class="pr"><span class="lab">'+p.l+'</span><span class="val">'+p.v+'</span><div class="track" aria-hidden="true"><div class="seg'+(p.a===p.b?' dot':'')+'" style="left:'+(p.a===p.b?L-.8:L)+'%;width:'+W+'%"></div></div></div>'}).join('');
+document.getElementById("kid").textContent=fmt(Math.round(3300*.75))+" – "+fmt(Math.round(3455*.75));
+const w=document.getElementById("waves");let s="";
+for(let r=0;r<4;r++){const y=275+r*22;for(let x=-120+(r%2)*60;x<1320;x+=120)s+='<path d="M'+x+' '+y+'q15 -6 30 0t30 0"/>'}
+w.innerHTML=s;
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!on});
+document.querySelectorAll('#'+t.getAttribute("aria-controls")+' .rv').forEach(el=>el.classList.add("in"))};
+tabs.forEach((b,i)=>{b.addEventListener("click",()=>pick(b));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}})});
+tabs.forEach((b,i)=>b.tabIndex=i?-1:0);
+const count=el=>{for(const b of el.querySelectorAll("[data-n]")){const n=+b.dataset.n,pre=b.dataset.pre||"",t0=performance.now();
+const step=t=>{const k=Math.min((t-t0)/1400,1),e=1-(1-k)**3;b.textContent=pre+Math.round(n*e).toLocaleString("es-MX");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}};
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!rm&&"IntersectionObserver" in window){
+const els=document.querySelectorAll("h2,.sub,.big,.card,.ev,.stats,.prices,.quote,.route .stop,.art,.badges li,.src li,.pattern");
+els.forEach(el=>{el.classList.add("rv");if(!el.style.getPropertyValue("--d")){const i=[...el.parentElement.children].indexOf(el);el.style.setProperty("--d",Math.min(i,6)*.09+"s")}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);if(e.target.classList.contains("stats"))count(e.target)}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+document.documentElement.classList.add("js");
+els.forEach(el=>io.observe(el));
+}
+}
+</script>
+</body>
+</html>
